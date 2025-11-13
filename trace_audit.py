@@ -44,6 +44,7 @@ def main():
 
     print(f"🔍 Fetching traces…")
     t0 = time.monotonic()
+    time.sleep(0.05)
     trA, trB = get_trace(wA, txh), get_trace(wB, txh)
 
     ok, diff = compare(trA, trB)
