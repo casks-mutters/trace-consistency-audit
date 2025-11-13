@@ -45,6 +45,10 @@ def main():
     print(f"🔍 Fetching traces…")
     t0 = time.monotonic()
     trA, trB = get_trace(wA, txh), get_trace(wB, txh)
+    if trA.get("error","").lower().find("does not exist") != -1:
+    print("⚠️ RPC A does not support debug_traceTransaction.")
+    if trB.get("error","").lower().find("does not exist") != -1:
+    print("⚠️ RPC B does not support debug_traceTransaction.")
 
     ok, diff = compare(trA, trB)
 
