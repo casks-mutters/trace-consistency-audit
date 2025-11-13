@@ -35,6 +35,8 @@ def main():
         sys.exit(1)
 
     txh, rpcA, rpcB = sys.argv[1], sys.argv[2], sys.argv[3]
+    for r in (rpcA, rpcB):
+    if " " in r: print(f"❌ Invalid RPC URL (contains whitespace): {r}"); sys.exit(2)
 
     if not txh.startswith("0x") or len(txh) != 66:
         print("❌ Invalid transaction hash.")
