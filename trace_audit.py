@@ -50,6 +50,7 @@ def main():
 
     if ok:
         print("✅ Traces match exactly across providers.")
+        print(f"🔏 Trace hash: {root(trA)}")
     else:
         print("❌ Trace divergence detected!")
         print(json.dumps(diff, indent=2))
