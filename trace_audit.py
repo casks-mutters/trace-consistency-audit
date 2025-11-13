@@ -10,13 +10,14 @@ def connect(url: str) -> Web3:
     return w3
 
 def get_trace(w3, txhash: str):
-    try:
-        return w3.provider.make_request(
-            "debug_traceTransaction",
-            [txhash, {"tracer": "callTracer"}]
-        )["result"]
+try:
+    return w3.provider.make_request("debug_traceTransaction", [txhash, {"tracer": "callTracer"}])["result"]
     except Exception as e:
-        return {"error": str(e)}
+    time.sleep(0.25)
+    try:
+        return w3.provider.make_request("debug_traceTransaction", [txhash, {"tracer": "callTracer"}])["result"]
+    except Exception as e2:
+        return {"error": str(e2)}
 
 def root(obj) -> str:
     return "0x" + Web3.keccak(json.dumps(obj, sort_keys=True).encode()).hex()
