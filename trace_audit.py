@@ -47,6 +47,8 @@ def main():
     trA, trB = get_trace(wA, txh), get_trace(wB, txh)
 
     ok, diff = compare(trA, trB)
+    if not ok and ("logs" in str(trA) and "logs" not in str(trB)):
+    print("ℹ️ Divergence may be due to RPC B omitting logs in call traces.")
 
     if ok:
         print("✅ Traces match exactly across providers.")
