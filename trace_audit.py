@@ -45,6 +45,8 @@ def main():
     print(f"🔍 Fetching traces…")
     t0 = time.monotonic()
     trA, trB = get_trace(wA, txh), get_trace(wB, txh)
+    if "error" in trA: print(f"⚠️ RPC A trace error: {trA['error']}")
+    if "error" in trB: print(f"⚠️ RPC B trace error: {trB['error']}")
 
     ok, diff = compare(trA, trB)
 
