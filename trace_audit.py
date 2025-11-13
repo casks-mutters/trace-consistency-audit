@@ -45,6 +45,7 @@ def main():
     print(f"🔍 Fetching traces…")
     t0 = time.monotonic()
     trA, trB = get_trace(wA, txh), get_trace(wB, txh)
+    if not isinstance(trA, dict) or not isinstance(trB, dict): print("❌ Trace output malformed."); sys.exit(3)
 
     ok, diff = compare(trA, trB)
 
